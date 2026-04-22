@@ -620,22 +620,6 @@ function PixelVisitor({ running }: { running: boolean }) {
   );
 }
 
-function PixelCafeChair() {
-  return (
-    <svg width={6*B} height={9*B} style={{ imageRendering: 'pixelated', display: 'block' }}>
-      {/* Back */}
-      <rect x={B}    y={0}    width={4*B}  height={5*B}  fill="#A1887F"/>
-      <rect x={B}    y={0}    width={4*B}  height={B}    fill="#BCAAA4"/>
-      <rect x={B}    y={2*B}  width={4*B}  height={B}    fill="#BCAAA4"/>
-      {/* Seat */}
-      <rect x={0}    y={5*B}  width={6*B}  height={2*B}  fill="#795548"/>
-      <rect x={0}    y={5*B}  width={6*B}  height={4}    fill="#8D6E63"/>
-      {/* Legs */}
-      <rect x={B}    y={7*B}  width={B}    height={2*B}  fill="#5D4037"/>
-      <rect x={4*B}  y={7*B}  width={B}    height={2*B}  fill="#5D4037"/>
-    </svg>
-  );
-}
 
 function PixelCafePerson({ shirtColor, talkRight }: { shirtColor: string; talkRight: boolean }) {
   const u = 7;
@@ -902,7 +886,7 @@ export function VaishnaviIsland({ onClose }: VaishnaviIslandProps) {
   const keysRef = useRef(new Set<string>());
   const collectedKeysRef = useRef<Set<FlowerKey>>(new Set());
   const isDraggingRef = useRef(false);
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | null>(null);
 
   // Keep collectedKeysRef in sync for RAF closure
   useEffect(() => { collectedKeysRef.current = collectedKeys; }, [collectedKeys]);
