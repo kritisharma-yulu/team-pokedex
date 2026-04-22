@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const CHARS = '!@#$%^&*<>?/|[]{}~Xx0123456789ABCDEFabcdef█▓▒░▄▀■□';
 
